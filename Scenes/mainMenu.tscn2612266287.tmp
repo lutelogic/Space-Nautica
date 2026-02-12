@@ -1,0 +1,134 @@
+[gd_scene load_steps=6 format=3 uid="uid://pst0eswdkrhx"]
+
+[ext_resource type="Script" uid="uid://byle4dx5lnij6" path="res://Scripts/GDScripts/menuSelect.gd" id="1_5pknu"]
+[ext_resource type="Texture2D" uid="uid://cl2anwm8mi0mv" path="res://speedy_saucer_assets/darkPurple.png" id="2_b7htb"]
+[ext_resource type="Texture2D" uid="uid://dvvfbfnnbqvx4" path="res://speedy_saucer_assets/ufoGreen.png" id="3_yl13b"]
+[ext_resource type="Texture2D" uid="uid://do24hdnohcyha" path="res://speedy_saucer_assets/ufoGreenRotation.png" id="4_3uny1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v10og"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_yl13b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3uny1")
+}],
+"loop": true,
+"name": &"spinning",
+"speed": 5.0
+}]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_5pknu")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = -1
+follow_viewport_enabled = true
+
+[node name="parallexFarStars" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(1152, 648)
+
+[node name="menuBackground" type="TextureRect" parent="ParallaxBackground/parallexFarStars"]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_b7htb")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="parallexNearStars" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(1152, 648)
+
+[node name="starBackground2" type="TextureRect" parent="ParallaxBackground/parallexNearStars"]
+modulate = Color(1, 1, 1, 0.39215687)
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_b7htb")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.5
+offset_top = 76.0
+offset_right = 60.5
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(75, 50)
+theme_override_constants/separation = 22
+
+[node name="mazeButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Speedy Saucer"
+
+[node name="shooterButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Battle Saucers"
+
+[node name="titleLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -218.5
+offset_top = -124.0
+offset_right = 218.5
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(218.5, 44)
+theme_override_colors/font_outline_color = Color(0.7490196, 0, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 64
+text = "Space Nautica"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_v10og")
+animation = &"spinning"
+autoplay = "spinning"
+
+[connection signal="mouse_entered" from="VBoxContainer/mazeButton" to="." method="_on_maze_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/mazeButton" to="." method="_on_maze_button_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/mazeButton" to="." method="_on_maze_button_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/shooterButton" to="." method="_on_shooter_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/shooterButton" to="." method="_on_shooter_button_mouse_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

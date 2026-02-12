@@ -1,0 +1,88 @@
+[gd_scene load_steps=6 format=3 uid="uid://37cgxnowje4n"]
+
+[ext_resource type="Script" uid="uid://c8xl6ffqam2y0" path="res://Scripts/GDScripts/level.gd" id="1_cpc35"]
+[ext_resource type="Texture2D" uid="uid://d35v1fqyn7bgf" path="res://speedy_saucer_assets/purple.png" id="2_isorw"]
+[ext_resource type="PackedScene" uid="uid://pj56v0l235vb" path="res://Scenes/player.tscn" id="3_7t383"]
+[ext_resource type="PackedScene" uid="uid://lbjpyaqrgbuy" path="res://Scenes/maze.tscn" id="4_mkt38"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mkt38"]
+font_size = 34
+font_color = Color(1, 0.18039216, 1, 1)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_cpc35")
+
+[node name="ParentPlayer" parent="." instance=ExtResource("3_7t383")]
+z_index = 1
+position = Vector2(512, 167)
+
+[node name="Maze" parent="." instance=ExtResource("4_mkt38")]
+z_index = -2
+position = Vector2(3, -3)
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="background" type="TextureRect" parent="BackgroundLayer"]
+z_index = -5
+offset_left = 4.0
+offset_top = -6.0
+offset_right = 3224.0
+offset_bottom = 1862.0
+texture = ExtResource("2_isorw")
+stretch_mode = 1
+
+[node name="start" type="Label" parent="."]
+z_index = -1
+offset_left = 457.0
+offset_top = 11.0
+offset_right = 560.0
+offset_bottom = 58.0
+text = "START"
+label_settings = SubResource("LabelSettings_mkt38")
+
+[node name="rules" type="Label" parent="."]
+z_index = -1
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 423.0
+offset_bottom = 365.0
+text = "RULES:
+
+- Make your way
+through the maze
+- Don't Touch the EDGES!
+-If you do, back to
+start"
+label_settings = SubResource("LabelSettings_mkt38")
+
+[node name="end" type="Label" parent="."]
+z_index = -2
+offset_left = 5910.0
+offset_top = 244.0
+offset_right = 6013.0
+offset_bottom = 291.0
+text = "END"
+label_settings = SubResource("LabelSettings_mkt38")
+
+[node name="attempts" type="Label" parent="."]
+z_index = -1
+offset_left = 797.0
+offset_top = 10.0
+offset_right = 976.0
+offset_bottom = 65.0
+text = "ATTEMPTS:"
+label_settings = SubResource("LabelSettings_mkt38")
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+
+[node name="timer" type="Label" parent="HUDLayer"]
+z_index = -1
+offset_left = 457.0
+offset_top = 11.0
+offset_right = 560.0
+offset_bottom = 58.0
+text = "START"
+label_settings = SubResource("LabelSettings_mkt38")
+
+[connection signal="body_exited" from="Maze" to="." method="_on_maze_body_exited"]

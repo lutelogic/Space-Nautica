@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://37cgxnowje4n"]
+
+[ext_resource type="Script" uid="uid://c8xl6ffqam2y0" path="res://Scripts/GDScripts/level.gd" id="1_cpc35"]
+[ext_resource type="Texture2D" uid="uid://d35v1fqyn7bgf" path="res://speedy_saucer_assets/purple.png" id="2_isorw"]
+[ext_resource type="PackedScene" uid="uid://pj56v0l235vb" path="res://Scenes/player.tscn" id="3_7t383"]
+[ext_resource type="Script" uid="uid://bb1vujoo0vjo2" path="res://player.gd" id="4_mkt38"]
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_cpc35")
+
+[node name="background" type="TextureRect" parent="."]
+z_index = -5
+offset_left = -22.0
+offset_top = -22.0
+offset_right = 1182.0
+offset_bottom = 663.0
+texture = ExtResource("2_isorw")
+stretch_mode = 1
+
+[node name="ParentPlayer" parent="." instance=ExtResource("3_7t383")]
+z_index = 1
+position = Vector2(356, 236)
+script = ExtResource("4_mkt38")
